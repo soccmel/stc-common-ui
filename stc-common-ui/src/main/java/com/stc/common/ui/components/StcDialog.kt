@@ -74,8 +74,8 @@ fun StcDialog(
                 shape = RoundedCornerShape(18.dp),
                 border = BorderStroke(1.dp, colors.outlineVariant),
                 modifier = Modifier
-                    .fillMaxWidth()
                     .widthIn(max = maxWidth)
+                    .fillMaxWidth()
                     .heightIn(max = maxDialogHeight)
             ) {
             Column(
@@ -119,7 +119,9 @@ fun StcDialog(
                         .weight(1f, fill = false)
                         .verticalScroll(rememberScrollState())
                 } else {
-                    Modifier.fillMaxWidth()
+                    Modifier
+                        .fillMaxWidth()
+                        .weight(1f, fill = false)
                 }
 
                 Column(
