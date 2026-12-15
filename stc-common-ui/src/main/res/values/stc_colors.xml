@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Unified STC Suite Adaptive Icon & Brand Mark Tokens -->
+    <color name="stc_icon_bg">#182230</color>
+    <color name="stc_icon_surface">#202E40</color>
+    <color name="stc_icon_surface_high_contrast">#27384E</color>
+    <color name="stc_icon_focal_tint">#2B1E28</color>
+    <color name="stc_icon_bezel">#7A93B2</color>
+    <color name="stc_icon_grid">#4A627D</color>
+    <color name="stc_icon_accent_blue">#4E7099</color>
+    <color name="stc_icon_accent_blue_bright">#6389B5</color>
+    <color name="stc_icon_light_slate">#DCE4EE</color>
+    <color name="stc_icon_focal_bordeaux">#A8323B</color>
+    <color name="stc_icon_focal_bordeaux_bright">#B53842</color>
+
+    <!-- 3 STC Signature Dots -->
+    <color name="stc_dot_blue">#3D5E87</color>
+    <color name="stc_dot_bordeaux">#9E2A33</color>
+</resources>
