@@ -6,8 +6,10 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -216,12 +218,15 @@ fun StcConflictResolutionDialog(
             }
         }
 
+        val hasRecommendedBadge = localSide.isRecommended || remoteSide.isRecommended
+
         when (zoomedSide) {
             "local" -> {
                 ConflictSideCard(
                     summary = localSide,
                     isCloud = false,
                     isZoomed = true,
+                    reserveBadgeSlot = localSide.isRecommended,
                     onToggleZoom = { zoomedSide = null },
                     preview = { localPreview(highlightDiffs) }
                 )
@@ -231,29 +236,38 @@ fun StcConflictResolutionDialog(
                     summary = remoteSide,
                     isCloud = true,
                     isZoomed = true,
+                    reserveBadgeSlot = remoteSide.isRecommended,
                     onToggleZoom = { zoomedSide = null },
                     preview = { remotePreview(highlightDiffs) }
                 )
             }
             else -> {
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(IntrinsicSize.Min),
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     ConflictSideCard(
                         summary = localSide,
                         isCloud = false,
                         isZoomed = false,
+                        reserveBadgeSlot = hasRecommendedBadge,
                         onToggleZoom = { zoomedSide = "local" },
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxHeight(),
                         preview = { localPreview(highlightDiffs) }
                     )
                     ConflictSideCard(
                         summary = remoteSide,
                         isCloud = true,
                         isZoomed = false,
+                        reserveBadgeSlot = hasRecommendedBadge,
                         onToggleZoom = { zoomedSide = "remote" },
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxHeight(),
                         preview = { remotePreview(highlightDiffs) }
                     )
                 }
@@ -267,6 +281,7 @@ private fun ConflictSideCard(
     summary: StcConflictSideSummary,
     isCloud: Boolean,
     isZoomed: Boolean,
+    reserveBadgeSlot: Boolean,
     onToggleZoom: () -> Unit,
     modifier: Modifier = Modifier,
     preview: @Composable () -> Unit
@@ -323,19 +338,26 @@ private fun ConflictSideCard(
                 }
             }
 
-            if (summary.isRecommended) {
+            if (reserveBadgeSlot) {
                 Box(
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(6.dp))
-                        .background(colors.verifiedGreen.copy(alpha = 0.16f))
-                        .padding(horizontal = 6.dp, vertical = 2.dp)
+                    modifier = Modifier.height(20.dp),
+                    contentAlignment = Alignment.CenterStart
                 ) {
-                    Text(
-                        text = "More progress",
-                        fontSize = 10.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = colors.verifiedGreen
-                    )
+                    if (summary.isRecommended) {
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(6.dp))
+                                .background(colors.verifiedGreen.copy(alpha = 0.16f))
+                                .padding(horizontal = 6.dp, vertical = 2.dp)
+                        ) {
+                            Text(
+                                text = "More progress",
+                                fontSize = 10.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                color = colors.verifiedGreen
+                            )
+                        }
+                    }
                 }
             }
 
